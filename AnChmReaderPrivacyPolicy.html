@@ -215,10 +215,10 @@
       </div>
     </div>
     <div class="chips">
-      <span class="chip">生效日期 2026-11-29</span>
-      <span class="chip">版本 1.0.0</span>
+      <span class="chip">生效日期 2026-12-29</span>
+      <span class="chip">版本 1.0.1</span>
     </div>
-    <p class="lead">一句话概括：<strong>本应用不读取、不上传你的电子书内容，也不需要存储、相册、通讯录、定位等系统权限。</strong>为统计安装量和使用情况，应用接入了友盟 U-App 统计 SDK，会在启动时向友盟上报设备标识与基础使用事件；你导入的电子书、书名和阅读进度只保存在本机，不会上传。</p>
+    <p class="lead">一句话概括：<strong>本应用不上传你的电子书内容，也不需要存储、相册、通讯录、定位等系统权限。</strong>为统计安装量和使用情况，应用接入了友盟 U-App 统计 SDK，会在你同意后向友盟上报设备标识与基础使用事件；你导入的电子书、书名和阅读进度只保存在本机，不会上传。</p>
   </header>
 
   <nav class="toc" aria-label="目录">
@@ -244,17 +244,17 @@
       <li><strong>使用行为</strong>：应用启动与退出、会话时长等基础统计数据；</li>
       <li>不收集手机号、姓名、位置、通讯录、相册等个人敏感信息；</li>
       <li><strong>不收集你的电子书内容、书名、阅读进度和阅读偏好</strong>，这些信息仅保存在本机应用私有存储中；</li>
-      <li>不要求注册账号，不要求登录，不要求填写任何个人资料。</li>
+      <li>应用不设独立账号。购买或恢复会员需使用华为账号。</li>
     </ul>
   </section>
 
   <section class="card" id="s2">
     <h2><span class="idx">二</span>我们申请哪些权限</h2>
-    <p>只声明一个权限：<code>INTERNET</code>（网络），用于两件事：一是向友盟服务器上报统计数据；二是你主动点「WiFi 传输」时，在本机局域网开一个临时 HTTP 接收页，让同一 WiFi 下的电脑把 <code>.chm</code> 文件传给你。关闭弹窗后该服务立即停止、端口释放。</p>
+    <p>联网和网络状态权限用于友盟统计、华为应用市场版本检查、华为应用内支付及查询购买记录。你主动开启「WiFi 传输」时，应用会在局域网内临时接收文件，关闭弹窗后立即停止。</p>
     <div class="plist">
       <div class="pitem">
         <div class="ph"><span class="pn">网络 / 联网 <code>INTERNET</code></span><span class="badge yes">已申请</span></div>
-        <p class="pd">一是在应用启动时向友盟上报统计数据；二是「WiFi 传输」时在局域网内接收电脑传来的文件，关闭弹窗即停止</p>
+        <p class="pd">友盟统计、华为应用更新、会员购买与恢复、局域网传书。通过华为应用市场的 GET_COMMON_DATA 权限查询服务地区，匹配可用更新。</p>
       </div>
       <div class="pitem">
         <div class="ph"><span class="pn">存储 / 读取文件</span><span class="badge no">未申请</span></div>
@@ -276,15 +276,23 @@
     <ul>
       <li>你在系统文件选择器中选中的 <code>.chm</code> 文件，会被<strong>复制</strong>一份到本应用的私有目录 <code>/data/data/com.xuyikeji.chmreader/files/books/</code>；原文件不受任何影响、不会被修改或删除。</li>
       <li>使用「WiFi 传输」时，文件由<strong>你自己的电脑</strong>直接发到手机：手机上临时启动的接收页只监听局域网，收到的内容写进本应用私有目录，导入完成或弹窗关闭后临时文件即被清理；全程不经过任何服务器，也不向局域网外暴露。</li>
-      <li>复制来的副本仅用于本应用内解析与阅读，<strong>不会</strong>上传、发送、分享给任何第三方。</li>
+      <li>应用在本机解析文件，不会自动上传文件内容。你可以主动复制所选文字，或通过系统文件选择器将插图、章节 HTML 或图片压缩包保存到你选择的位置。导出的文件由你管理，卸载应用不会删除这些文件。</li>
       <li>在书架中删除书籍，或卸载本应用，对应的副本会随之删除。</li>
-      <li>阅读进度、字号、配色等偏好，以明文形式保存在本机应用私有存储中，不包含任何个人身份信息。</li>
+      <li>阅读进度、书签、划线、想法、近期搜索、字号与配色等保存在本机应用私有存储中。目录、索引与章节缓存可在「我的」页面清理。清理缓存保留书籍和阅读记录，删除书籍会同时删除该书的进度、书签与批注。</li>
     </ul>
   </section>
 
   <section class="card" id="s4">
     <h2><span class="idx">四</span>第三方组件</h2>
-    <p>应用内置了一个开源库用于解析 CHM 格式，并接入了友盟统计服务：</p>
+    <p>应用在本地解析 CHM 文件，接入友盟统计、华为应用升级与华为应用内支付。</p>
+    <div class="sdk">
+      <div class="sdk-h"><span class="sdk-name">华为联运应用 SDK（应用升级）</span><span class="badge yes">联网</span></div>
+      <p class="sdk-d">华为软件技术有限公司提供联运应用 SDK。同意隐私政策后，应用启动进入书架时，SDK 会将应用基本信息（包名、版本）、设备类型、品牌与操作系统信息发送给华为，用于检查新版本。有更新时，华为应用市场会提示你升级。<a href="https://developer.huawei.com/consumer/cn/doc/AppGallery-connect-Guides/appgallerykit-app-sdk-security-0000001714810945/">查看华为联运应用 SDK 隐私声明</a>。</p>
+    </div>
+    <div class="sdk">
+      <div class="sdk-h"><span class="sdk-name">华为应用内支付 SDK</span><span class="badge yes">联网</span></div>
+      <p class="sdk-d">同意隐私政策后，应用会在进入书架和会员页时联网核对会员权益。华为应用内支付使用华为账号、设备和应用信息、商品 ID 和订单信息，处理商品查询、购买及恢复。应用在本机保存试读时长和验证通过的订单凭证（含购买令牌和签名），供离线使用。清除应用数据或卸载会删除这些本地记录，不会删除华为账号的购买记录。应用不接收华为账号密码或银行卡信息。</p>
+    </div>
     <div class="sdk">
       <div class="sdk-h"><span class="sdk-name">jchmlib</span><span class="badge no">不联网</span></div>
       <p class="sdk-d">解析本地 CHM 文件结构</p>
@@ -293,14 +301,14 @@
     <div class="sdk">
       <div class="sdk-h"><span class="sdk-name">友盟 U-App 统计 SDK</span><span class="badge yes">联网</span></div>
       <p class="sdk-d">统计活跃用户、会话与使用行为（<code>com.umeng.umsdk:common</code>、<code>asms</code>）</p>
-      <div class="sdk-meta"><span>许可协议：友盟服务条款</span><span>启动时上报统计数据</span></div>
+      <div class="sdk-meta"><span>许可协议：友盟服务条款</span><span>同意后上报统计数据</span></div>
     </div>
     <p>友盟的隐私政策见 <a href="https://www.umeng.com/page/policy" target="_blank" rel="noopener">友盟官网</a>。</p>
   </section>
 
   <section class="card" id="s5">
     <h2><span class="idx">五</span>未成年人保护</h2>
-    <p>本应用为本地文件阅读工具，不提供社交、支付、广告功能。除上文所述的统计数据外不收集用户信息，未成年人可在监护人指导下正常使用。</p>
+    <p>未成年人请在监护人指导下使用，购买会员前应取得监护人同意。</p>
   </section>
 
   <section class="card" id="s6">
@@ -327,8 +335,8 @@
   </section>
 
   <footer class="foot">
-    <p>CHM 阅读器 · 版本 1.0.0</p>
-    <p>生效日期 2026 年 11 月 29 日 · 最后更新 2026 年 12 月 22 日</p>
+    <p>CHM 阅读器 · 版本 1.0.1</p>
+    <p>生效日期 2026 年 12 月 29 日</p>
   </footer>
 
 </main>
