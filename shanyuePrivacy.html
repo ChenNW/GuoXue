@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#103e40">
+  <meta name="description" content="山阅 iOS 版隐私政策。了解文档与阅读记录的保存方式、会员购买、分享、删除资料和联系开发者的方法。">
+  <title>山阅隐私政策</title>
+  <style>
+    :root {
+      --paper: #fbfcf9;
+      --ink: #1a3534;
+      --body: #364c4b;
+      --muted: #526c68;
+      --pine: #106659;
+      --rule: #d9e3dd;
+      --mist: #e9f3ed;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background: var(--paper);
+      color: var(--body);
+      -webkit-text-size-adjust: 100%;
+      line-height: 1.85;
+      scroll-padding-top: 1.5rem;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, p, ol { margin: 0 }
+    a { color: var(--pine); text-underline-offset: .24em; overflow-wrap: anywhere }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+    .wrap { max-width: 65rem; margin-inline: auto; padding-inline: max(1.3rem, 5vw) }
+    @media(min-width: 72rem) { .wrap { padding-inline: 3rem } }
+    header { background: #103e40; color: #fff; overflow: hidden; position: relative; isolation: isolate }
+    header .wrap { padding-block: 2.35rem 2.55rem }
+    .landscape { position: absolute; z-index: -1; height: 101%; width: auto; top: 0; right: 0; pointer-events: none }
+    .brand { display: flex; align-items: center; gap: .65rem; font-size: 1.15rem; font-weight: 600; letter-spacing: .12em }
+    .brand svg { color: #f6d796; width: 1.8rem; height: 1.8rem }
+    h1 { font-size: clamp(2rem, 4.6vw, 2.8rem); line-height: 1.25; letter-spacing: .04em; margin: 1.35rem 0 .65rem }
+    .date { font-size: .88rem; color: #d6e9df }
+    .layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); padding-block: 2.7rem 3rem }
+    nav { align-self: start; position: sticky; top: 2rem; font-size: .93rem }
+    nav h2 { font-size: .88rem; letter-spacing: .09em; color: var(--muted); margin-bottom: .75rem }
+    ol { padding: 0; list-style: none }
+    nav a { display: flex; gap: .72rem; align-items: baseline; padding-block: .46rem; text-decoration: none; color: var(--body) }
+    nav a:hover, footer a:hover { color: var(--pine); text-decoration: underline }
+    .num { color: var(--pine); font: 600 .82rem/1.5 ui-monospace, monospace; letter-spacing: .04em }
+    article { min-width: 0; overflow-wrap: anywhere }
+    .intro { border-left: .2rem solid var(--pine); padding: .85rem 1.15rem; background: var(--mist); color: var(--ink); border-radius: 0 .7rem .7rem 0 }
+    .intro + p { font-size: .94rem; color: var(--muted); margin-top: 1rem }
+    section { padding-block: 1.9rem }
+    section + section { border-top: 1px solid var(--rule) }
+    section:last-child { padding-bottom: 0 }
+    section h2 { display: flex; align-items: baseline; gap: .85rem; font-size: 1.3rem; line-height: 1.55; color: var(--ink); margin-bottom: .95rem }
+    section h2 .num { font-size: .98rem }
+    p + p { margin-top: .8rem }
+    strong { color: var(--ink); font-weight: 600 }
+    address { margin-top: 1rem; font-style: normal }
+    address a { font-size: 1.05rem; font-weight: 600 }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding-block: 1.25rem max(1.7rem, env(safe-area-inset-bottom)); color: var(--muted); font-size: .88rem }
+    footer { border-top: 1px solid var(--rule) }
+    footer a { text-decoration: none; padding-block: .5rem }
+    @media(max-width: 47rem) {
+      .layout { display: block; padding-block: 1.55rem 2.25rem }
+      header .wrap { padding-block: 1.65rem 1.85rem }
+      .landscape { right: -1.25rem; max-width: none }
+      .date { display: inline-block; color: white; text-shadow: 0 1px 4px #103e40; font-size: .8rem }
+      nav { position: static; margin-bottom: 1.4rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule) }
+      nav h2 { margin-bottom: .35rem }
+      nav ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .85rem }
+      nav a { font-size: .9rem; gap: .45rem; min-height: 2.75rem }
+      section { padding-block: 1.55rem }
+      section h2 { font-size: 1.2rem; margin-bottom: .75rem; gap: .65rem }
+    }
+    @media(max-width: 23rem) {
+      .wrap { padding-inline: 1rem }
+      nav a { font-size: .845rem }
+      .landscape { opacity: .62 }
+    }
+    @media(prefers-color-scheme: dark) {
+      :root { --paper: #112322; --ink: #f0f6ef; --body: #d4e2de; --muted: #aec9c1; --pine: #8ddaca; --rule: #334b46; --mist: #1b3733 }
+    }
+    @media print {
+      :root { --paper: white; --body: black; --ink: black; --muted: #333; --pine: #174e43; --mist: white; --rule: #ccc; font-size: 10.5pt; line-height: 1.6 }
+      header, .date { background: white; color: black; text-shadow: none }
+      nav, .landscape, footer, .brand svg { display: none }
+      .wrap, header .wrap, .layout { display: block; padding: 0; max-width: none }
+      h1 { font-size: 20pt; margin: .35rem 0 }
+      header { margin-bottom: 1rem }
+      section { padding-block: 1rem }
+      section h2 { break-after: avoid; margin-bottom: .5rem }
+      p { orphans: 2; widows: 2 }
+      a { color: black }
+    }
+  </style>
+</head>
+<body id="top">
+  <header aria-label="山阅">
+    <div class="wrap">
+      <svg class="landscape" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="260" height="148" viewBox="0 0 260 148">
+ <defs>
+   <linearGradient id="air" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#164C4D"/><stop offset="1" stop-color="#77B3A5"/></linearGradient>
+   <linearGradient id="fade"><stop stop-color="#103E40"/><stop offset=".25" stop-color="#103E40" stop-opacity=".96"/><stop offset=".85" stop-color="#103E40" stop-opacity="0"/></linearGradient>
+ </defs>
+ <path fill="url(#air)" d="M0 0H260V148H0Z"/>
+ <circle cx="195" cy="51" r="32" fill="#FFDF9A" opacity=".10"/><circle cx="195" cy="51" r="23" fill="#FBD999"/>
+ <path fill="#80B5A6" d="M0 51L90 46 126 35 138 48 156 56 161 63 177 64 189 76 211 64 214 59 225 57 251 28 260 26V148H0Z"/>
+ <path fill="#559389" d="M0 66L101 48 146 68 158 69 184 84 199 81 220 74 247 51 260 46V148H0Z"/>
+ <path fill="#326F6C" d="M0 82L120 69 152 94 175 100 197 95 222 82 233 82 260 61V148H0Z"/>
+ <path fill="#1F5958" d="M0 74L134 97 161 116 211 105 234 89 246 86 260 74V148H0Z"/>
+ <path fill="#0F4043" d="M0 86Q83 62 162 121L202 130 260 90V148H0Z"/>
+ <path fill="#0B333A" d="M108 148Q207 143 260 89V148Z"/>
+ <g stroke="#E8CB8E" stroke-width=".85" fill="none" opacity=".8">
+   <path d="M91 133Q150 110 200 103T266 66M128 148Q171 126 224 116L266 97M148 148Q200 127 241 123L266 117"/>
+   <path d="M111 25H159M137 28H174M195 43H243M209 46H230"/>
+ </g>
+ <path fill="url(#fade)" d="M0 0H260V148H0Z"/>
+</svg>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 8q7-2 14 3 7-5 14-3v18q-7-2-14 2-7-4-14-2zM16 11v17M6 19l4-6 3 5m6 2 4-7 4 6"/>
+        </svg>
+        山阅
+      </div>
+      <h1>隐私政策</h1>
+      <p class="date">iOS 版 · <time datetime="2027-01-02">2027 年 1 月 2 日</time> 更新并生效</p>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <nav aria-label="本页目录">
+      <h2>目录</h2>
+      <ol>
+        <li><a href="#reading"><span class="num">01</span>文档与阅读</a></li>
+        <li><a href="#purchases"><span class="num">02</span>购买与恢复</a></li>
+        <li><a href="#network"><span class="num">03</span>联网与分享</a></li>
+        <li><a href="#retention"><span class="num">04</span>保存与删除</a></li>
+        <li><a href="#choices"><span class="num">05</span>你的权利</a></li>
+        <li><a href="#children"><span class="num">06</span>未成年人保护</a></li>
+        <li><a href="#changes"><span class="num">07</span>政策更新</a></li>
+        <li><a href="#contact"><span class="num">08</span>联系我们</a></li>
+      </ol>
+    </nav>
+    <article aria-label="山阅隐私政策正文">
+      <p class="intro">山阅无需注册。你导入的文档、阅读进度、书签和笔记保存在设备上。山阅不会自动把这些内容上传给开发者，也不会用它们投放广告。</p>
+      <p>本政策适用于山阅 iOS 版。运营者为 App Store 山阅详情页公示的开发者，以下称“我们”。</p>
+      <section id="reading">
+        <h2><span class="num">01</span>文档与阅读</h2>
+        <p><strong>打开和整理文档。</strong>山阅会读取你选取的文件、发送到山阅的文件，以及存放在山阅文件夹中的资料。你也可以主动粘贴或输入文字。应用在设备上使用文件名、大小和内容来展示书架、打开文档、查找文字和对比资料。导入外部文件时，应用会在本机保存一份副本。</p>
+        <p><strong>继续阅读。</strong>为方便你回到上次阅读的位置，山阅会保存最近阅读时间、章节或页码、阅读进度、字号等设置，以及你创建的书签和批注。应用还会记录阅读时长，用于判断当前可用的阅读权限。</p>
+        <p><strong>资料工作台。</strong>你保存的摘录、来源、备注、操作清单和术语释义会保存在本机，方便下次查看、编辑或导出。处理包含他人信息的资料前，请确认你有权使用这些内容。</p>
+      </section>
+      <section id="purchases">
+        <h2><span class="num">02</span>购买与恢复</h2>
+        <p>永久会员为一次性购买。Apple 负责处理付款、恢复购买和退款。山阅会核对商品、订单编号、交易状态及退款或撤销记录，用于开通、恢复或调整会员权益。等待批准时，应用会在本机保留提示，提醒你避免重复提交。</p>
+        <p>核对会员权益无需上传文档。山阅不会向你索取 Apple 账户密码、银行卡号或支付验证码。Apple 如何使用购买信息，请查阅<a href="https://www.apple.com.cn/legal/privacy/data/zh-cn/app-store/" rel="noreferrer">《App Store 与隐私》</a>。</p>
+      </section>
+      <section id="network">
+        <h2><span class="num">03</span>联网与分享</h2>
+        <p><strong>文档中的在线内容。</strong>部分 CHM 文档会自动加载网上的图片或其他内容。相关网站可能收到你的 IP 地址、访问时间和所请求的内容地址。请谨慎打开来源不明的文档。</p>
+        <p><strong>局域网访问。</strong>打开 CHM 文档时，山阅会在设备上临时提供文档页面。连接同一局域网的其他设备可能访问当前文档的部分内容。阅读敏感资料时，请避免连接不受信任的网络。</p>
+        <p><strong>导出和分享。</strong>只有在你选择导出或分享时，山阅才会将选中的文档、图片、章节或摘录交给你指定的应用或保存位置。若选择云盘或其他服务，对方会按自己的隐私政策处理这些内容。</p>
+        <p><strong>邮件反馈。</strong>点击“反馈建议”会打开邮件应用。发送后，我们会收到你的邮箱地址、邮件正文和你添加的附件，用于回复和解决问题。请先遮盖无关的个人信息，无需发送完整文档或付款凭证。</p>
+        <p>我们不出售你的个人信息，也不使用第三方广告或行为追踪服务。除你主动选择、取得你的同意或依法需要外，我们不会向其他机构或个人提供或公开你的个人信息。</p>
+      </section>
+      <section id="retention">
+        <h2><span class="num">04</span>保存与删除</h2>
+        <p><strong>移除文档。</strong>在书架上长按文档，选择“移除本地副本”。这会删除山阅文件夹中的文件及对应阅读进度，不会删除从其他位置导入时留在原处的文件。如果文件只存放在山阅文件夹中，请先备份。</p>
+        <p><strong>清理阅读资料。</strong>书签、批注和工作台资料可在相应功能中管理。移除原文档后，已保存的摘录和清单可能仍会保留，需要在工作台中单独删除。导出或分享出去的副本需要在对应位置另行管理。</p>
+        <p><strong>清除缓存。</strong>在“我的”中选择“清除阅读缓存”可清理临时页面、图片等文件。文档、阅读进度、书签和笔记会保留。</p>
+        <p><strong>保存期限。</strong>本机资料通常保留到你删除相应内容或从设备删除应用。系统备份中可能仍有副本，具体取决于你的设备设置。用于核对阅读权限的时长记录可能在重新安装后保留。删除应用不会删除 Apple 保存的购买记录。</p>
+        <p>我们仅在处理反馈和相关争议所需的时间内保留邮件及附件。处理完成后会删除或匿名化，法律要求继续保留的除外。</p>
+      </section>
+      <section id="choices">
+        <h2><span class="num">05</span>你的权利</h2>
+        <p>你可以在设备上查看、修改、导出或删除应用支持管理的资料。我们无法远程查看或代为删除只保存在你设备上的文档。</p>
+        <p>对于我们通过邮件等方式收到的个人信息，你可以<a href="#contact">联系我们</a>，请求查阅、复制、更正、删除、限制处理，或撤回此前的同意。撤回不影响此前基于同意已进行的处理。你也可以停止使用相应功能，并按上文说明删除本机资料。</p>
+        <p>为防止他人冒用你的身份，我们可能请你使用原邮箱确认请求。我们会在必要范围内核实并依法答复。如果无法满足请求，我们会说明原因。</p>
+      </section>
+      <section id="children">
+        <h2><span class="num">06</span>未成年人保护</h2>
+        <p>未成年人请在父母或其他监护人的指导下阅读本政策。未满十四周岁的用户，请先征得监护人同意，并由监护人协助发送反馈或处理购买事项。</p>
+        <p>如果监护人发现孩子未经同意向我们提供了个人信息，请通过下方邮箱联系我们。我们会尽快核实并依法处理。</p>
+      </section>
+      <section id="changes">
+        <h2><span class="num">07</span>政策更新</h2>
+        <p>当应用功能或信息处理方式发生变化时，我们会更新本页并标明日期。如有影响你权益的重要变更，我们会在应用内提示，并在依法需要时重新征得你的同意。</p>
+      </section>
+      <section id="contact">
+        <h2><span class="num">08</span>联系我们</h2>
+        <p>如有隐私问题、投诉或个人信息处理请求，可在山阅中打开“我的”，选择“反馈建议”，或直接发送邮件给我们。</p>
+        <address><a href="mailto:guoxuetansuo@163.com">guoxuetansuo@163.com</a></address>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap"><span>山阅 · iOS 版</span><a href="#top">返回顶部 ↑</a></div>
+  </footer>
+</body>
+</html>
