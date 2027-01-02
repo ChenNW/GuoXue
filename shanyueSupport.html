@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#103e40">
+  <meta name="description" content="山阅 iOS 版技术支持。查找文档导入、阅读设置、恢复购买和资料管理的操作方法，或通过邮件联系开发者。">
+  <title>山阅技术支持</title>
+  <style>
+    :root {
+      --paper: #fbfcf9;
+      --ink: #1a3534;
+      --body: #364c4b;
+      --muted: #526c68;
+      --pine: #106659;
+      --rule: #d9e3dd;
+      --mist: #e9f3ed;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background: var(--paper);
+      color: var(--body);
+      -webkit-text-size-adjust: 100%;
+      line-height: 1.85;
+      scroll-padding-top: 1.5rem;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, p, ol { margin: 0 }
+    a { color: var(--pine); text-underline-offset: .24em; overflow-wrap: anywhere }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+    .wrap { max-width: 65rem; margin-inline: auto; padding-inline: max(1.3rem, 5vw) }
+    @media(min-width: 72rem) { .wrap { padding-inline: 3rem } }
+    header { background: #103e40; color: #fff; overflow: hidden; position: relative; isolation: isolate }
+    header .wrap { padding-block: 2.35rem 2.55rem }
+    .landscape { position: absolute; z-index: -1; height: 101%; width: auto; top: 0; right: 0; pointer-events: none }
+    .brand { display: flex; align-items: center; gap: .65rem; font-size: 1.15rem; font-weight: 600; letter-spacing: .12em }
+    .brand svg { color: #f6d796; width: 1.8rem; height: 1.8rem }
+    h1 { font-size: clamp(2rem, 4.6vw, 2.8rem); line-height: 1.25; letter-spacing: .04em; margin: 1.35rem 0 .65rem }
+    .date { font-size: .88rem; color: #d6e9df }
+    .layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); padding-block: 2.7rem 3rem }
+    nav { align-self: start; position: sticky; top: 2rem; font-size: .93rem }
+    nav h2 { font-size: .88rem; letter-spacing: .09em; color: var(--muted); margin-bottom: .75rem }
+    ol { padding: 0; list-style: none }
+    nav a { display: flex; gap: .72rem; align-items: baseline; padding-block: .46rem; text-decoration: none; color: var(--body) }
+    nav a:hover, footer a:hover { color: var(--pine); text-decoration: underline }
+    .num { color: var(--pine); font: 600 .82rem/1.5 ui-monospace, monospace; letter-spacing: .04em }
+    article { min-width: 0; overflow-wrap: anywhere }
+    .intro { border-left: .2rem solid var(--pine); padding: .85rem 1.15rem; background: var(--mist); color: var(--ink); border-radius: 0 .7rem .7rem 0 }
+    .intro h2 { font-size: 1.14rem; line-height: 1.5; margin-bottom: .25rem }
+    .intro p { font-size: .93rem; color: var(--body) }
+    .intro a { display: inline-flex; gap: .6rem; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration-thickness: 1px }
+    .intro svg { flex: none; width: 1.28rem; height: 1.28rem }
+    details { border-top: 1px solid var(--rule) }
+    summary { display: flex; justify-content: space-between; align-items: center; list-style: none; gap: 1rem; font-weight: 500; line-height: 1.6; padding: .96rem 0; cursor: pointer; color: var(--ink) }
+    summary::-webkit-details-marker { display: none }
+    summary:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px }
+    summary::after { content: ""; width: 1rem; height: 1rem; flex: none; background: linear-gradient(var(--pine),var(--pine)) center/100% 1.5px no-repeat, linear-gradient(var(--pine),var(--pine)) center/1.5px 100% no-repeat }
+    details[open] summary::after { background-size: 100% 1.5px, 0 0 }
+    details[open] summary, summary:hover { color: var(--pine) }
+    .answer { padding: 0 1.7rem 1.25rem 0; font-size: .96rem }
+    .answer ol { padding-left: 1.4rem; list-style-type: decimal }
+    .answer li::marker { color: var(--pine); font-weight: 600 }
+    .answer li + li { margin-top: .3rem }
+    section:target h2 { color: var(--pine) }
+    .contact p { margin-bottom: .55rem }
+    section { padding-top: 2rem }
+    .contact { margin-top: 1.4rem; border-top: 1px solid var(--rule) }
+    section:last-child { padding-bottom: 0 }
+    section h2 { display: flex; align-items: baseline; gap: .85rem; font-size: 1.3rem; line-height: 1.55; color: var(--ink); margin-bottom: .95rem }
+    section h2 .num { font-size: .98rem }
+    p + p { margin-top: .8rem }
+    strong { color: var(--ink); font-weight: 600 }
+    address { margin-top: 1rem; font-style: normal }
+    address a { font-size: 1.05rem; font-weight: 600 }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding-block: 1.25rem max(1.7rem, env(safe-area-inset-bottom)); color: var(--muted); font-size: .88rem }
+    footer { border-top: 1px solid var(--rule) }
+    footer a { text-decoration: none; padding-block: .5rem }
+    @media(max-width: 47rem) {
+      .layout { display: block; padding-block: 1.55rem 2.25rem }
+      header .wrap { padding-block: 1.65rem 1.85rem }
+      .landscape { right: -1.25rem; max-width: none }
+      .date { display: inline-block; color: white; text-shadow: 0 1px 4px #103e40; font-size: .8rem }
+      nav { position: static; margin-bottom: 1rem }
+      nav h2 { margin-bottom: .35rem }
+      nav ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .85rem }
+      nav a { font-size: .9rem; gap: .45rem; min-height: 2.75rem }
+      section { padding-top: 1.55rem }
+      section h2 { font-size: 1.2rem; margin-bottom: .75rem; gap: .65rem }
+    }
+    @media(max-width: 23rem) {
+      .wrap { padding-inline: 1rem }
+      nav a { font-size: .845rem }
+      .landscape { opacity: .62 }
+    }
+    @media(prefers-color-scheme: dark) {
+      :root { --paper: #112322; --ink: #f0f6ef; --body: #d4e2de; --muted: #aec9c1; --pine: #8ddaca; --rule: #334b46; --mist: #1b3733 }
+    }
+    @media print {
+      :root { --paper: white; --body: black; --ink: black; --muted: #333; --pine: #174e43; --mist: white; --rule: #ccc; font-size: 10.5pt; line-height: 1.6 }
+      header, .date { background: white; color: black; text-shadow: none }
+      nav, .landscape, footer, .brand svg { display: none }
+      .wrap, header .wrap, .layout { display: block; padding: 0; max-width: none }
+      h1 { font-size: 20pt; margin: .35rem 0 }
+      header { margin-bottom: 1rem }
+      section { padding-block: 1rem }
+      section h2 { break-after: avoid; margin-bottom: .5rem }
+      p { orphans: 2; widows: 2 }
+      details::details-content { content-visibility: visible }
+      details > .answer { display: block }
+      summary::after { display: none }
+      a { color: black }
+    }
+  </style>
+</head>
+<body id="top">
+  <header aria-label="山阅">
+    <div class="wrap">
+      <svg class="landscape" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="260" height="148" viewBox="0 0 260 148">
+ <defs>
+   <linearGradient id="air" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#164C4D"/><stop offset="1" stop-color="#77B3A5"/></linearGradient>
+   <linearGradient id="fade"><stop stop-color="#103E40"/><stop offset=".25" stop-color="#103E40" stop-opacity=".96"/><stop offset=".85" stop-color="#103E40" stop-opacity="0"/></linearGradient>
+ </defs>
+ <path fill="url(#air)" d="M0 0H260V148H0Z"/>
+ <circle cx="195" cy="51" r="32" fill="#FFDF9A" opacity=".10"/><circle cx="195" cy="51" r="23" fill="#FBD999"/>
+ <path fill="#80B5A6" d="M0 51L90 46 126 35 138 48 156 56 161 63 177 64 189 76 211 64 214 59 225 57 251 28 260 26V148H0Z"/>
+ <path fill="#559389" d="M0 66L101 48 146 68 158 69 184 84 199 81 220 74 247 51 260 46V148H0Z"/>
+ <path fill="#326F6C" d="M0 82L120 69 152 94 175 100 197 95 222 82 233 82 260 61V148H0Z"/>
+ <path fill="#1F5958" d="M0 74L134 97 161 116 211 105 234 89 246 86 260 74V148H0Z"/>
+ <path fill="#0F4043" d="M0 86Q83 62 162 121L202 130 260 90V148H0Z"/>
+ <path fill="#0B333A" d="M108 148Q207 143 260 89V148Z"/>
+ <g stroke="#E8CB8E" stroke-width=".85" fill="none" opacity=".8">
+   <path d="M91 133Q150 110 200 103T266 66M128 148Q171 126 224 116L266 97M148 148Q200 127 241 123L266 117"/>
+   <path d="M111 25H159M137 28H174M195 43H243M209 46H230"/>
+ </g>
+ <path fill="url(#fade)" d="M0 0H260V148H0Z"/>
+</svg>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 8q7-2 14 3 7-5 14-3v18q-7-2-14 2-7-4-14-2zM16 11v17M6 19l4-6 3 5m6 2 4-7 4 6"/>
+        </svg>
+        山阅
+      </div>
+      <h1>技术支持</h1>
+      <p class="date">山阅 iOS 版 · iPhone 与 iPad</p>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <nav aria-label="帮助主题">
+      <h2>常见问题</h2>
+      <ol>
+        <li><a href="#import"><span class="num">01</span>导入文档</a></li>
+        <li><a href="#reading"><span class="num">02</span>阅读与查找</a></li>
+        <li><a href="#membership"><span class="num">03</span>购买与恢复</a></li>
+        <li><a href="#storage"><span class="num">04</span>资料与缓存</a></li>
+        <li><a href="#contact"><span class="num">05</span>问题反馈</a></li>
+        <li><a href="https://chennw.github.io/GuoXue/shanyuePrivacy.html"><span class="num" aria-hidden="true">↗</span>隐私协议</a></li>
+      </ol>
+    </nav>
+    <article aria-label="山阅使用帮助">
+      <div class="intro">
+        <h2>联系山阅</h2>
+        <p>使用中遇到问题，或有功能建议，欢迎发邮件给我们。</p>
+        <a href="mailto:guoxuetansuo@163.com?subject=%E5%B1%B1%E9%98%85%20iOS%20%E7%89%88%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4.5" width="20" height="15" rx="3"/>
+            <path d="m3 6 9 7 9-7"/>
+          </svg>
+          guoxuetansuo@163.com
+        </a>
+      </div>
+      <section id="import">
+        <h2><span class="num">01</span>导入文档</h2>
+        <details open>
+          <summary>如何把文件添加到书架？</summary>
+          <div class="answer">
+            <ol>
+              <li>打开山阅，轻点书架右上角的「＋」。</li>
+              <li>选择文件类型，在系统「文件」中选取文档。</li>
+              <li>导入后，轻点书架上的文档即可阅读。也可以从书架上的格式分类进入，直接打开对应文件。</li>
+            </ol>
+          </div>
+        </details>
+        <details>
+          <summary>支持哪些格式？为什么文件显示为灰色？</summary>
+          <div class="answer">
+            <p>山阅支持 CHM、DjVu（.djvu、.djv）、HLP，以及 TXT、MD 和 LOG 文本。文件选择器会根据所选类型筛选文档。若文件无法选中，请返回书架，选择与文件后缀相符的分类。</p>
+            <p>如果文档还在云盘，请先将它下载到设备。压缩包需要先解压，直接修改文件后缀无法转换格式。</p>
+          </div>
+        </details>
+        <details>
+          <summary>文本太大，无法导入怎么办？</summary>
+          <div class="answer">
+            <p>单份文本最多 4 MB、100 万字符和 5 万行。请按章节拆分后再导入。资料工作台最多保存 20 份文本，合计不超过 200 万字符。</p>
+          </div>
+        </details>
+      </section>
+      <section id="reading">
+        <h2><span class="num">02</span>阅读与查找</h2>
+        <details>
+          <summary>怎样调整字号或放大扫描页？</summary>
+          <div class="answer">
+            <p>阅读 CHM 时，轻点正文中间调出工具栏，在阅读设置中调整字号。HLP 和文本的字号在「我的」→「正文字号」中调整。</p>
+            <p>DjVu 扫描页可双击或用双指缩放，放大后拖动查看细节。页面方向不对时，轻点顶部的旋转按钮。</p>
+          </div>
+        </details>
+        <details>
+          <summary>搜索书架时，为什么找不到正文中的词？</summary>
+          <div class="answer">
+            <p>书架搜索按文件名或扩展名查找文档。要找 CHM 正文，请先打开文档，再使用阅读工具栏中的搜索功能。查找多份文本中的内容，请进入「文本资料」→「资料工作台」→「全文检索」。</p>
+          </div>
+        </details>
+        <details>
+          <summary>文档打不开，或者显示空白怎么办？</summary>
+          <div class="answer">
+            <p>先确认文件下载完整，再尝试打开另一份同格式文档。如果只有一份文件异常，请保留原件并重新获取完整文件。部分 CHM 图片需要联网加载，建议只打开来源可信的文档。</p>
+            <p>如果同类文档都打不开，可以在「我的」中清除阅读缓存后重新打开。问题仍然存在时，请<a href="#contact">告诉我们具体情况</a>。</p>
+          </div>
+        </details>
+      </section>
+      <section id="membership">
+        <h2><span class="num">03</span>购买与恢复</h2>
+        <details>
+          <summary>永久会员会自动续费吗？</summary>
+          <div class="answer"><p>不会。永久会员是一次性购买，价格以 Apple 购买确认页为准。会员权益包括不限时阅读 CHM 和 DjVu、保存 CHM 正文图片及导出章节。</p></div>
+        </details>
+        <details>
+          <summary>已付款，会员仍未开通怎么办？</summary>
+          <div class="answer">
+            <p><strong>请勿重复付款。</strong>确认网络连接正常，重新打开山阅，进入「我的」→「会员中心」。如有「检查订单」按钮，请轻点它核对订单。若显示等待批准，请等申请获批后再查看。</p>
+            <p>如果 Apple 已确认购买成功，请使用购买时的 Apple 账户轻点「恢复购买」。仍未开通时，可邮件告知大致购买时间和页面提示，请勿发送账户密码、验证码或银行卡信息。</p>
+          </div>
+        </details>
+        <details>
+          <summary>换设备或重新安装后，怎样恢复购买？</summary>
+          <div class="answer"><p>在新设备上使用原购买账户登录 App Store，打开山阅，进入「我的」→「会员中心」→「恢复购买」。恢复购买只恢复会员权益，文档和阅读资料需要另行备份、转移。</p></div>
+        </details>
+      </section>
+      <section id="storage">
+        <h2><span class="num">04</span>资料与缓存</h2>
+        <details>
+          <summary>清除阅读缓存会删掉文档和笔记吗？</summary>
+          <div class="answer"><p>不会。「我的」→「清除阅读缓存」会清理临时页面和图片等文件。导入的文档、书签、笔记及阅读进度都会保留。</p></div>
+        </details>
+        <details>
+          <summary>移除文档或删除应用前，需要备份什么？</summary>
+          <div class="answer">
+            <p>先在系统「文件」中把需要的文档复制到山阅文件夹以外的位置，并导出需要保留的摘录和清单。确认备份能正常打开后，再移除文档或删除应用。</p>
+            <p>在书架上长按文档，选择「移除本地副本」会删除山阅文件夹里的那份文件。如果这是唯一副本，请先备份。</p>
+          </div>
+        </details>
+      </section>
+      <section id="contact" class="contact">
+        <h2><span class="num">05</span>问题反馈</h2>
+        <p>请在邮件中说明设备型号、系统版本、山阅版本、操作步骤和出现的提示。遇到阅读问题时，请附上文件格式和大致大小。山阅版本可在「我的」→「关于应用」中查看。</p>
+        <p>如果附上截图，请先遮住个人信息和敏感内容。无需发送完整文档。你也可以在「我的」→「反馈建议」中联系我们。</p>
+        <address><a href="mailto:guoxuetansuo@163.com?subject=%E5%B1%B1%E9%98%85%20iOS%20%E7%89%88%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88">guoxuetansuo@163.com</a></address>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap"><span>山阅 · iOS 版</span><a href="#top">返回顶部 ↑</a></div>
+  </footer>
+</body>
+</html>
